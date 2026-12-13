@@ -21,13 +21,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Kotlin 的 toolchain 目标是 17，这里直接让 17 作为运行 JDK，
-      # 免得 Gradle 因为找不到 17 而报 "No matching toolchains"。
+      # 运行 Gradle / AGP 用 21，编译 target 由 toolchain 17 提供，两个都要装。
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: |
+            21
+            17
           cache: gradle
+
+      - name: Use JDK 21 to run Gradle
+        run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
 
       - uses: android-actions/setup-android@v4
 
@@ -37,6 +41,9 @@ jobs:
 
       # 只编译 Kotlin：原生库（jniLibs）不在仓库里，打包 APK 需要先跑 native/build.sh。
       - name: Compile debug sources
+        env:
+          # 显式告诉 Gradle 17 在哪，避免 "No matching toolchains found"
+          ORG_GRADLE_JAVA_INSTALLATIONS_PATHS: ${{ env.JAVA_HOME_17_X64 }}
         run: ./gradlew :app:compileDebugKotlin --stacktrace
 
       - name: Upload compile report
