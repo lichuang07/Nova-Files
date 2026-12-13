@@ -46,7 +46,9 @@ jobs:
           ORG_GRADLE_JAVA_INSTALLATIONS_PATHS: ${{ env.JAVA_HOME_17_X64 }}
         run: |
           set -o pipefail
-          ./gradlew :app:compileDebugKotlin --stacktrace 2>&1 | tee gradle.log
+          # checkDebugAarMetadata 会提前校验依赖要求的 AGP / compileSdk，避免像 androidx
+          # 2026.12 那样「Kotlin 编译过了、assemble 阶段才报 16 条不兼容」。
+          ./gradlew :app:compileDebugKotlin :app:checkDebugAarMetadata --stacktrace 2>&1 | tee gradle.log
 
       - name: Report failure reason
         if: failure()
