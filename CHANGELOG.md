@@ -7,18 +7,30 @@ All notable changes to Nova Files are recorded here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [6.16.1] — 2026-12-13
+
 ### Changed
 
 - Maintenance: Kotlin 2.5.0, kotlinx-serialization 1.13.0, markdown-renderer 0.46.0,
   memchr 2.8.4, and md-5 / sha1 / sha2 0.11. The md-5 / sha1 / sha2 bumps had to land
   together: they share the `digest` trait, and digest 0.11 no longer implements
-  `std::io::Write` for hashers, so `digest_file` feeds the buffer by hand.
+  `std::io::Write` for hashers, so `digest_file` feeds the buffer by hand. Checksums are
+  byte-for-byte identical to the previous implementation.
+- CI now also runs `:app:checkDebugAarMetadata`, so a dependency that demands a newer AGP
+  or compileSdk fails the pull request instead of the release build.
 
 ### Reverted
 
 - The androidx batch (composeBom 2026.12, material3 1.6.0-alpha02, biometric 1.4,
   fragment 1.9.1, appcompat 1.8, datastore 1.3) needs AGP 9.4 and compileSdk 37.2.
   Revisit it together with a build-tools upgrade.
+
+### Notes
+
+- No user-facing behaviour changes: this build exists so the published APK matches the
+  current source tree after the dependency work above.
 
 ## [6.16.0] — 2026-12-13
 
