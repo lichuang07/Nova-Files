@@ -44,7 +44,17 @@ jobs:
         env:
           # 显式告诉 Gradle 17 在哪，避免 "No matching toolchains found"
           ORG_GRADLE_JAVA_INSTALLATIONS_PATHS: ${{ env.JAVA_HOME_17_X64 }}
-        run: ./gradlew :app:compileDebugKotlin --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew :app:compileDebugKotlin --stacktrace 2>&1 | tee gradle.log
+
+      - name: Report failure reason
+        if: failure()
+        run: |
+          if [ -f gradle.log ]; then
+            msg=$(grep -E "^e: |FAILURE:|What went wrong|Caused by:|requires Java|No matching" -A 2 gradle.log | head -30 | tr '\n' ' ' | tr -s ' ' | cut -c1-900)
+            echo "::error title=Gradle failure::$msg"
+          fi
 
       - name: Upload compile report
         if: failure()
