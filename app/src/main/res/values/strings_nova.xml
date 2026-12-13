@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 顶栏 / 标签栏 -->
+    <string name="nova_menu_back">‹ Back</string>
+    <string name="nova_home">Home</string>
+    <string name="nova_back">Back</string>
+    <string name="nova_forward">Forward</string>
+    <string name="nova_windows_title">Windows</string>
+    <string name="nova_windows_manage">Windows (%1$d)</string>
+    <string name="nova_new_tab">New tab</string>
+    <string name="nova_list_view">List view</string>
+    <string name="nova_grid_view">Grid view</string>
+    <string name="nova_up_level">Up one level</string>
+    <string name="nova_more_actions">More actions</string>
+    <string name="nova_tab_local">Local storage</string>
+    <string name="nova_root">Root</string>
+    <string name="nova_close_window">Close window</string>
+    <string name="nova_new_window">New window</string>
+    <string name="nova_close">Close</string>
+    <string name="nova_close_tab">Close tab</string>
+    <string name="nova_toggle_theme">Toggle theme</string>
+    <string name="nova_items_count">%1$d items</string>
+
+    <!-- 全盘类型筛选标题 -->
+    <string name="nova_filter_images">All images</string>
+    <string name="nova_filter_videos">All videos</string>
+    <string name="nova_filter_audio">All audio</string>
+    <string name="nova_filter_documents">All documents</string>
+    <string name="nova_filter_apks">All packages</string>
+    <string name="nova_filter_archives">All archives</string>
+    <string name="nova_filter_pdf">All PDFs</string>
+    <string name="nova_filter_code">All code</string>
+    <string name="nova_filter_text">All text</string>
+    <string name="nova_filter_fonts">All fonts</string>
+    <string name="nova_filter_all">All files</string>
+
+    <!-- 首页 -->
+    <string name="nova_quick_categories">Quick categories</string>
+    <string name="nova_recent_files">Recent files</string>
+    <string name="nova_no_recent">No recent files</string>
+    <string name="nova_used">Used</string>
+    <string name="nova_internal_storage">Internal storage</string>
+    <string name="nova_reading">Reading…</string>
+    <string name="nova_free_of_total">%1$s free of %2$s</string>
+    <string name="nova_scanned_files">%1$d files scanned</string>
+    <string name="nova_removable_storage">USB / SD card</string>
+    <string name="nova_storage_devices">Storage devices</string>
+    <string name="nova_network_storage">Network storage</string>
+    <string name="nova_add">Add</string>
+    <string name="nova_manage">Manage</string>
+    <string name="nova_network_hint">FTP / SFTP / SMB / WebDAV · tap to add</string>
+    <string name="nova_more_connections">%1$d more connections · tap to manage</string>
+    <string name="nova_cat_image">Images</string>
+    <string name="nova_cat_video">Videos</string>
+    <string name="nova_cat_audio">Audio</string>
+    <string name="nova_cat_doc">Documents</string>
+    <string name="nova_cat_apk">Packages</string>
+    <string name="nova_cat_archive">Archives</string>
+    <string name="nova_cat_other">Other</string>
+    <string name="nova_today">Today</string>
+    <string name="nova_yesterday">Yesterday</string>
+    <string name="nova_days_ago">%1$d days ago</string>
+
+    <!-- 我的 -->
+    <string name="nova_storage_overview">Storage overview</string>
+    <string name="nova_used_of_total">%1$.1f GB used of total</string>
+    <string name="nova_quick_tools">Quick tools</string>
+    <string name="nova_storage_analysis">Storage analysis</string>
+    <string name="nova_storage_analysis_desc">Space usage and duplicate files</string>
+    <string name="nova_recycle_bin">Recycle bin</string>
+    <string name="nova_recycle_bin_desc">Manage deleted files</string>
+    <string name="nova_apps">App manager</string>
+    <string name="nova_apps_desc">Back up, uninstall or share APKs</string>
+    <string name="nova_vault">Vault</string>
+    <string name="nova_vault_desc">Encrypt and protect private files</string>
+    <string name="nova_personalize">Personalize</string>
+    <string name="nova_appearance">Appearance</string>
+    <string name="nova_appearance_desc">Colors, fonts, motion and icons</string>
+    <string name="nova_settings">Settings</string>
+    <string name="nova_settings_desc">All configuration options</string>
+    <string name="nova_about">About Nova Files</string>
+    <string name="nova_about_desc">Version and disclaimer</string>
+    <string name="nova_tagline">Nova Files</string>
+    <string name="nova_slogan">Your files, in control</string>
+    <string name="nova_apk_reading">Reading package…</string>
+    <string name="nova_document_loading">Opening document…</string>
+</resources>

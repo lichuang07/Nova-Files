@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_preview_failed">无法预览此文档</string>
+    <string name="document_open_other_app">用其他应用打开</string>
+    <string name="model_opener_document">文档预览</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_preview_failed">Could not preview this document</string>
+    <string name="document_open_other_app">Open with another app</string>
+    <string name="model_opener_document">Document viewer</string>
+</resources>

@@ -1,0 +1,340 @@
+package dev.cluvex.strata.feature.explorer.components
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.NoteAdd
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.DashboardCustomize
+import androidx.compose.material.icons.rounded.East
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.West
+import androidx.compose.material.icons.rounded.LayersClear
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FlexibleBottomAppBar
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import dev.cluvex.strata.R
+import dev.cluvex.strata.core.model.BrowseAction
+import dev.cluvex.strata.core.model.BrowseContext
+import dev.cluvex.strata.core.model.SelectionAction
+import dev.cluvex.strata.core.model.SelectionContext
+import dev.cluvex.strata.core.model.Zoned
+import dev.cluvex.strata.core.model.available
+import dev.cluvex.strata.core.util.Formatters
+import dev.cluvex.strata.feature.settings.ToolbarTab
+import dev.cluvex.strata.ui.expressive.ExpressiveMenu
+import dev.cluvex.strata.ui.expressive.MenuEntry
+import dev.cluvex.strata.ui.icon
+
+class BottomBarActions(
+    val onBack: () -> Unit,
+    val onForward: () -> Unit,
+    val onUp: () -> Unit,
+    val onHome: () -> Unit,
+    val onNewFolder: () -> Unit,
+    val onNewFile: () -> Unit,
+    val onRefresh: () -> Unit,
+    val onPaste: () -> Unit,
+    val onCancelClipboard: () -> Unit,
+    val onSelectAll: () -> Unit,
+    val onClearSelection: () -> Unit,
+    val onCopyToClipboard: () -> Unit,
+    val onCutToClipboard: () -> Unit,
+    val onDelete: () -> Unit,
+    val onRename: () -> Unit,
+    val onCompress: () -> Unit,
+    val onShare: () -> Unit,
+    val onProperties: () -> Unit,
+    val onInvert: () -> Unit,
+    val onBookmarks: () -> Unit,
+    val onBookmarkFolder: () -> Unit,
+    val onBookmarkSelection: () -> Unit,
+    val onBatchRename: () -> Unit,
+    val onCreateLinks: () -> Unit,
+    val onMerge: () -> Unit,
+    val onCompare: () -> Unit,
+    val onNewProject: () -> Unit = {},
+    val onOpenTerminal: () -> Unit = {},
+    val onRunProject: () -> Unit = {},
+    val onSmaliToDex: () -> Unit = {},
+    val onJarToDex: () -> Unit = {},
+    val onFilter: () -> Unit = {},
+    val onSearch: () -> Unit = {},
+    val onSort: () -> Unit = {},
+    val onJump: () -> Unit = {},
+    val onToggleHidden: () -> Unit = {},
+    val onCustomize: (ToolbarTab) -> Unit = {},
+    val onMoveToVault: () -> Unit = {},
+    val onRestore: () -> Unit = {},
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun ExplorerBottomBar(
+    selectionCount: Int,
+    canBack: Boolean,
+    canForward: Boolean,
+    clipboardCount: Int,
+    clipboardIsMove: Boolean,
+    actions: BottomBarActions,
+    selectedFiles: Int = 0,
+    remote: Boolean = false,
+    projectLabel: String? = null,
+    smaliFolder: Boolean = false,
+    jarFile: Boolean = false,
+    vault: Boolean = false,
+    browse: Zoned<BrowseAction> = dev.cluvex.strata.core.model.ActionLayout.DEFAULT_BROWSE,
+    selection: Zoned<SelectionAction> = dev.cluvex.strata.core.model.ActionLayout.DEFAULT_SELECTION,
+    showHidden: Boolean = false,
+) {
+    val motion = MaterialTheme.motionScheme
+    val threshold = with(LocalDensity.current) { 48.dp.toPx() }
+    val current by rememberUpdatedState(actions)
+    FlexibleBottomAppBar(
+        horizontalArrangement = Arrangement.Center,
+        modifier = Modifier.testTag("bottom-bar").pointerInput(Unit) {
+            var dragged = 0f
+            detectVerticalDragGestures(
+                onDragStart = { dragged = 0f },
+                onVerticalDrag = { change, dy ->
+                    dragged += dy
+                    change.consume()
+                },
+                onDragEnd = { if (dragged < -threshold) current.onBookmarks() },
+            )
+        },
+    ) {
+        AnimatedContent(
+            targetState = selectionCount > 0,
+            transitionSpec = {
+                (slideInVertically(motion.defaultSpatialSpec()) { it / 2 } + fadeIn(motion.defaultEffectsSpec()))
+                    .togetherWith(slideOutVertically(motion.defaultSpatialSpec()) { -it / 2 } + fadeOut(motion.fastEffectsSpec()))
+            },
+            label = "bottomBarMode",
+            modifier = Modifier.fillMaxWidth(),
+        ) { selecting ->
+            if (selecting) {
+                val context = SelectionContext(selectionCount, selectedFiles, remote, smaliFolder, jarFile, vault)
+                SelectionActions(selectionCount, context, selection, actions)
+            } else {
+                val context = BrowseContext(clipboard = clipboardCount > 0, termux = !remote, project = projectLabel != null)
+                BrowseActions(canBack, canForward, clipboardCount, clipboardIsMove, context, projectLabel, browse, showHidden, actions)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun BarButton(icon: ImageVector, description: String, enabled: Boolean = true, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = enabled, shapes = IconButtonDefaults.shapes()) {
+        Icon(icon, contentDescription = description)
+    }
+}
+
+@Composable
+private fun BrowseAction.text(clipboardIsMove: Boolean, showHidden: Boolean, projectLabel: String?): String = when (this) {
+    BrowseAction.PASTE -> stringResource(if (clipboardIsMove) R.string.explorer_move_here else R.string.explorer_paste_here)
+    BrowseAction.HIDDEN_FILES -> stringResource(if (showHidden) R.string.common_hide_hidden else R.string.common_show_hidden)
+    BrowseAction.RUN_PROJECT -> if (projectLabel != null) stringResource(R.string.explorer_run_project_kind, projectLabel) else stringResource(label)
+    BrowseAction.JUMP -> stringResource(R.string.explorer_jump_to_path_more)
+    else -> stringResource(label)
+}
+
+private fun BrowseAction.run(a: BottomBarActions) = when (this) {
+    BrowseAction.BACK -> a.onBack()
+    BrowseAction.FORWARD -> a.onForward()
+    BrowseAction.NEW -> a.onNewFolder()
+    BrowseAction.PASTE -> a.onPaste()
+    BrowseAction.UP -> a.onUp()
+    BrowseAction.HOME -> a.onHome()
+    BrowseAction.REFRESH -> a.onRefresh()
+    BrowseAction.BOOKMARKS -> a.onBookmarks()
+    BrowseAction.BOOKMARK_FOLDER -> a.onBookmarkFolder()
+    BrowseAction.SELECT_ALL -> a.onSelectAll()
+    BrowseAction.RUN_PROJECT -> a.onRunProject()
+    BrowseAction.TERMINAL -> a.onOpenTerminal()
+    BrowseAction.FILTER -> a.onFilter()
+    BrowseAction.SEARCH -> a.onSearch()
+    BrowseAction.SORT -> a.onSort()
+    BrowseAction.JUMP -> a.onJump()
+    BrowseAction.HIDDEN_FILES -> a.onToggleHidden()
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun BrowseActions(
+    canBack: Boolean,
+    canForward: Boolean,
+    clipboardCount: Int,
+    clipboardIsMove: Boolean,
+    context: BrowseContext,
+    projectLabel: String?,
+    browse: Zoned<BrowseAction>,
+    showHidden: Boolean,
+    a: BottomBarActions,
+) {
+    val motion = MaterialTheme.motionScheme
+    var newMenu by remember { mutableStateOf(false) }
+    var more by remember { mutableStateOf(false) }
+    fun enabled(action: BrowseAction) = when (action) {
+        BrowseAction.BACK -> canBack
+        BrowseAction.FORWARD -> canForward
+        else -> true
+    }
+    val newEntries = buildList {
+        add(MenuEntry(stringResource(R.string.common_new_folder), Icons.Rounded.CreateNewFolder) { newMenu = false; more = false; a.onNewFolder() })
+        add(MenuEntry(stringResource(R.string.common_new_file), Icons.AutoMirrored.Rounded.NoteAdd) { newMenu = false; more = false; a.onNewFile() })
+        if (context.termux) add(MenuEntry(stringResource(R.string.explorer_new_project), Icons.Rounded.Code) { newMenu = false; more = false; a.onNewProject() })
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+        for (action in browse.zones[0]) {
+            when (action) {
+                BrowseAction.PASTE -> AnimatedVisibility(
+                    visible = clipboardCount > 0,
+                    enter = scaleIn(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+                    exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()),
+                ) {
+                    IconButton(onClick = a.onPaste, shapes = IconButtonDefaults.shapes()) {
+                        BadgedBox(badge = { Badge { Text(Formatters.number(clipboardCount.toLong())) } }) {
+                            Icon(action.icon, contentDescription = action.text(clipboardIsMove, showHidden, projectLabel))
+                        }
+                    }
+                }
+                BrowseAction.NEW -> Box {
+                    BarButton(action.icon, stringResource(action.label)) { newMenu = true }
+                    ExpressiveMenu(expanded = newMenu, onDismiss = { newMenu = false }, groups = listOf(newEntries))
+                }
+                else -> if (action.available(context)) {
+                    BarButton(
+                        icon = if (action == BrowseAction.HIDDEN_FILES && showHidden) Icons.Rounded.VisibilityOff else action.icon,
+                        description = action.text(clipboardIsMove, showHidden, projectLabel),
+                        enabled = enabled(action),
+                    ) { action.run(a) }
+                }
+            }
+        }
+        Box {
+            BarButton(Icons.Rounded.MoreVert, stringResource(R.string.common_more)) { more = true }
+            val entries = buildList {
+                for (action in browse.zones[1]) {
+                    if (!action.available(context)) continue
+                    if (action == BrowseAction.NEW) {
+                        addAll(newEntries)
+                    } else {
+                        add(
+                            MenuEntry(
+                                text = action.text(clipboardIsMove, showHidden, projectLabel),
+                                icon = if (action == BrowseAction.HIDDEN_FILES && showHidden) Icons.Rounded.VisibilityOff else action.icon,
+                                enabled = enabled(action),
+                            ) { more = false; action.run(a) },
+                        )
+                    }
+                }
+            }
+            val tools = buildList {
+                if (clipboardCount > 0) add(MenuEntry(stringResource(R.string.explorer_clear_clipboard), Icons.Rounded.LayersClear) { more = false; a.onCancelClipboard() })
+                add(MenuEntry(stringResource(R.string.explorer_customize_bar), Icons.Rounded.DashboardCustomize) { more = false; a.onCustomize(ToolbarTab.BROWSE) })
+            }
+            ExpressiveMenu(expanded = more, onDismiss = { more = false }, groups = listOf(entries, tools))
+        }
+    }
+}
+
+@Composable
+private fun SelectionAction.text(): String = when (this) {
+    SelectionAction.COPY -> stringResource(R.string.common_copy)
+    SelectionAction.MOVE -> stringResource(R.string.explorer_cut)
+    else -> if (asks) stringResource(R.string.explorer_action_asks, stringResource(label)) else stringResource(label)
+}
+
+private fun SelectionAction.run(a: BottomBarActions) = when (this) {
+    SelectionAction.COPY -> a.onCopyToClipboard()
+    SelectionAction.MOVE -> a.onCutToClipboard()
+    SelectionAction.DELETE -> a.onDelete()
+    SelectionAction.RENAME -> a.onRename()
+    SelectionAction.BATCH_RENAME -> a.onBatchRename()
+    SelectionAction.COPY_CLIPBOARD -> a.onCopyToClipboard()
+    SelectionAction.CUT_CLIPBOARD -> a.onCutToClipboard()
+    SelectionAction.COMPRESS -> a.onCompress()
+    SelectionAction.MERGE -> a.onMerge()
+    SelectionAction.COMPARE -> a.onCompare()
+    SelectionAction.SMALI_TO_DEX -> a.onSmaliToDex()
+    SelectionAction.JAR_TO_DEX -> a.onJarToDex()
+    SelectionAction.BOOKMARK -> a.onBookmarkSelection()
+    SelectionAction.LINKS -> a.onCreateLinks()
+    SelectionAction.VAULT -> a.onMoveToVault()
+    SelectionAction.RESTORE -> a.onRestore()
+    SelectionAction.SHARE -> a.onShare()
+    SelectionAction.PROPERTIES -> a.onProperties()
+    SelectionAction.SELECT_ALL -> a.onSelectAll()
+    SelectionAction.INVERT -> a.onInvert()
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun SelectionActions(
+    count: Int,
+    context: SelectionContext,
+    selection: Zoned<SelectionAction>,
+    a: BottomBarActions,
+) {
+    var more by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+        BarButton(Icons.Rounded.Close, stringResource(R.string.common_clear_selection), onClick = a.onClearSelection)
+        Text(Formatters.number(count.toLong()), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 2.dp))
+        for (action in selection.zones[0]) {
+            if (!action.available(context)) continue
+            BarButton(action.icon, action.text()) { action.run(a) }
+        }
+        Box {
+            BarButton(Icons.Rounded.MoreVert, stringResource(R.string.explorer_more_actions)) { more = true }
+            val entries = selection.zones[1].filter { it.available(context) }.map { action ->
+                MenuEntry(action.text(), action.icon) { more = false; action.run(a) }
+            }
+            val tools = listOf(MenuEntry(stringResource(R.string.explorer_customize_bar), Icons.Rounded.DashboardCustomize) { more = false; a.onCustomize(ToolbarTab.SELECTION) })
+            ExpressiveMenu(expanded = more, onDismiss = { more = false }, groups = listOf(entries, tools))
+        }
+    }
+}
+
