@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile Kotlin
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Kotlin 的 toolchain 目标是 17，这里直接让 17 作为运行 JDK，
+      # 免得 Gradle 因为找不到 17 而报 "No matching toolchains"。
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform 37
+        run: sdkmanager "platforms;android-37"
+
+      # 只编译 Kotlin：原生库（jniLibs）不在仓库里，打包 APK 需要先跑 native/build.sh。
+      - name: Compile debug sources
+        run: ./gradlew :app:compileDebugKotlin --stacktrace
+
+      - name: Upload compile report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compile-report
+          path: app/build/reports/
+          if-no-files-found: ignore

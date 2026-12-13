@@ -1,0 +1,110 @@
+name: Bug report
+description: Something behaves wrong — a crash, a broken operation, a layout glitch.
+labels: [ "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Before filing, please:
+        - update to the latest release and check whether the problem is still there;
+        - search the existing issues — it may already be known;
+        - for security problems, use the private channel in SECURITY.md instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in Settings → About, e.g. 6.16.0 (61600).
+      placeholder: 6.16.0 (61600)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which build?
+      options:
+        - Release APK from Releases
+        - Debug build (com.nova.files.debug)
+        - Built from source myself
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS
+      placeholder: Xiaomi 15 (24129PN74C), HyperOS 3 / Android 16
+    validations:
+      required: true
+
+  - type: dropdown
+    id: access
+    attributes:
+      label: Privileged access
+      description: Some operations behave differently with root or Shizuku.
+      options:
+        - Neither
+        - Root
+        - Shizuku
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps. Mention the tab, the folder type and the files involved.
+      placeholder: |
+        1. Open the home tab and swipe right to open the drawer.
+        2. Switch to a second file tab.
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: If the app crashed, say whether the system "app keeps stopping" dialog appeared.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        A `logcat` excerpt helps a lot. Connect the device, reproduce the problem, then run:
+        `adb logcat -d -v time | tail -n 400 > logcat.txt`
+        and attach the file. Remove any personal paths you do not want to share.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Drag images here. For motion problems a short screen recording is better than a still.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: happens-in-strata
+    attributes:
+      label: Does upstream Strata have the same problem?
+      options:
+        - Not tested
+        - Yes, it happens there too
+        - No, Strata is fine
+    validations:
+      required: false

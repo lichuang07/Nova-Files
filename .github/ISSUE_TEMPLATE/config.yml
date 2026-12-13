@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/lichuang07/Nova-Files/security/advisories/new
+    about: Do not report vulnerabilities in public issues. Use the private advisory form.
+  - name: How to build
+    url: https://github.com/lichuang07/Nova-Files/blob/main/docs/BUILDING.md
+    about: Toolchain versions, native libraries and troubleshooting for common build failures.
+  - name: Upstream project
+    url: https://github.com/CluvexStudio/Strata/issues
+    about: Nova Files is a fork. Problems that also exist in Strata may be better reported there.

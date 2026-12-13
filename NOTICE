@@ -1,0 +1,52 @@
+Nova Files
+Copyright (C) 2026 李闯 (lichuang07) and contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU Affero General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version. It is distributed in the hope
+that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE file for the full text.
+
+--------------------------------------------------------------------------------------------
+
+Upstream work
+-------------
+
+Nova Files is a modified version of Strata:
+
+    Strata — a free, open-source file manager for Android
+    https://github.com/CluvexStudio/Strata
+    Copyright (C) CluvexStudio and contributors
+
+Strata is licensed under the GNU Affero General Public License v3.0 or later. Nova Files keeps
+that licence. As required by section 5 of the licence, the modifications are stated below and
+in CHANGELOG.md.
+
+Modifications since the fork
+----------------------------
+
+- The application is rebranded: package name `com.nova.files`, its own name, icon and default
+  theme. User-visible references to the upstream name were removed.
+- The interface was rebuilt: a single-pane browser driven by a drag-following tab pager, a home
+  dashboard that scans the whole device and caches its results, and a bottom bar that only
+  appears when it is needed.
+- Dual-pane browsing, the cross-pane transfer actions and "swap panes" were removed.
+- Document preview for .docx / .xlsx / .pptx was added through Docxion.
+- Settings, strings and the recycle bin location were reworked; the internal namespace
+  `dev.cluvex.strata` is kept because the native library's JNI symbols depend on it.
+
+Third-party components
+----------------------
+
+Nova Files includes or links against the following, each under its own licence:
+
+- PDFium (BSD-3-Clause) — PDF rendering.
+- Docxion (Apache-2.0) — Office document rendering.
+- libsu (Apache-2.0) — root access.
+- zip4j (Apache-2.0) — ZIP handling.
+- sshj (Apache-2.0) — SSH / SFTP.
+- Apache Commons Compress and Commons Net (Apache-2.0).
+- AndroidX, Jetpack Compose, Kotlin and coroutines (Apache-2.0).
+
+The full list, with the licence text of each component, is available in the app under
+Settings → About → Licences, and in `app/src/main/assets/licenses/`.

@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest a capability, a behaviour change or an interface improvement.
+labels: [ "enhancement" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nova Files is deliberately small on the surface: the page keeps only the main actions and
+        the rest lives in menus. Requests are welcome, but changes that add permanent chrome to
+        the main screen are weighed against that principle.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation, not the solution. "Copying between two distant folders takes many taps" is more useful than "add a two-pane mode".
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+      description: If you have a concrete design in mind, describe where it lives (top bar, menu, settings page) and what it looks like.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered
+      description: Workarounds you use today, or other apps that solve it well.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Who is this for?
+      options:
+        - Everyone, on every screen size
+        - Phones only
+        - Tablets / wide screens only
+        - A narrow audience (root, Shizuku, a specific file type)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to implement this myself and open a pull request.
+          required: false
+        - label: I can help by testing a build on my device.
+          required: false
