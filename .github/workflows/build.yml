@@ -31,9 +31,6 @@ jobs:
 
       - uses: android-actions/setup-android@v4
 
-      - name: Install SDK platform 37
-        run: sdkmanager "platforms;android-37"
-
       # 只编译 Kotlin：原生库（jniLibs）不在仓库里，打包 APK 需要先跑 native/build.sh。
       - name: Compile debug sources
         run: ./gradlew :app:compileDebugKotlin --stacktrace
