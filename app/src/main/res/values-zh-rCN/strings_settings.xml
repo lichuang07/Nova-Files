@@ -318,6 +318,8 @@
     <string name="settings_backup_empty">文件中没有设置</string>
     <string name="settings_about_version">版本 %1$s（%2$d）</string>
     <string name="settings_about_tagline">一款免费、开源的文件管理器</string>
+    <string name="settings_group_links">链接</string>
+    <string name="settings_about_github">GitHub</string>
     <string name="settings_group_license">许可证</string>
     <string name="settings_license_summary">您可以使用、研究、分享和修改 Nova Files。通过网络为他人提供服务的修改版必须向他们提供源代码。</string>
     <string name="settings_group_device">本设备</string>

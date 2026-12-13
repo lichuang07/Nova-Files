@@ -319,6 +319,8 @@
     <string name="settings_backup_empty">The file has no settings</string>
     <string name="settings_about_version">Version %1$s (%2$d)</string>
     <string name="settings_about_tagline">A free, open-source file manager</string>
+    <string name="settings_group_links">Links</string>
+    <string name="settings_about_github">GitHub</string>
     <string name="settings_group_license">License</string>
     <string name="settings_license_summary">You may use, study, share and change Nova Files. A changed version that serves people over a network must offer them its source.</string>
     <string name="settings_group_device">This device</string>

@@ -318,6 +318,8 @@
     <string name="settings_backup_empty">این فایل هیچ تنظیمی ندارد</string>
     <string name="settings_about_version">نسخه \u2068%1$s\u2069 (%2$d)</string>
     <string name="settings_about_tagline">یک مدیر فایل رایگان و متن‌باز</string>
+    <string name="settings_group_links">پیوندها</string>
+    <string name="settings_about_github">GitHub</string>
     <string name="settings_group_license">مجوز</string>
     <string name="settings_license_summary">می‌توانید Nova Files را به کار ببرید، بررسی کنید، به اشتراک بگذارید و تغییر دهید. نسخه تغییریافته‌ای که از راه شبکه به دیگران خدمت می‌دهد باید کد منبعش را در اختیارشان بگذارد.</string>
     <string name="settings_group_device">این دستگاه</string>

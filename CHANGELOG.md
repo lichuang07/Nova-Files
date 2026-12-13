@@ -11,6 +11,11 @@ Nothing yet.
 
 ## [6.16.1] — 2026-12-13
 
+### Added
+
+- Settings → About now has a **Links** group with a GitHub entry that opens
+  <https://github.com/lichuang07/Nova-Files> in the browser.
+
 ### Changed
 
 - Maintenance: Kotlin 2.5.0, kotlinx-serialization 1.13.0, markdown-renderer 0.46.0,
@@ -29,8 +34,8 @@ Nothing yet.
 
 ### Notes
 
-- No user-facing behaviour changes: this build exists so the published APK matches the
-  current source tree after the dependency work above.
+- Apart from the About link, no user-facing behaviour changes: the rest of this build exists
+  so the published APK matches the current source tree after the dependency work above.
 
 ## [6.16.0] — 2026-12-13
 

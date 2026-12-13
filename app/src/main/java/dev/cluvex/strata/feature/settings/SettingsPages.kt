@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.AutoDelete
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.DataObject
 import androidx.compose.material.icons.rounded.Delete
@@ -76,6 +77,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -584,6 +586,9 @@ private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
 
 private const val LICENSE_ID = "GNU AGPL-3.0-or-later"
 
+/** 关于页里的项目主页。地址写在一处，页面与文案都从这里取。 */
+private const val PROJECT_URL = "https://github.com/lichuang07/Nova-Files"
+
 private fun components(): List<Pair<String, String>> = listOf(
     tr(R.string.settings_credit_compose) to "Apache-2.0",
     tr(R.string.settings_credit_kotlin) to "Apache-2.0",
@@ -622,6 +627,7 @@ private fun components(): List<Pair<String, String>> = listOf(
 @Composable
 fun AboutPage(onBack: () -> Unit) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val icon = remember { runCatching { context.packageManager.getApplicationIcon(context.packageName).toBitmap(192, 192).asImageBitmap() }.getOrNull() }
     SettingsPageScaffold(stringResource(R.string.settings_page_about), onBack) {
         Row(Modifier.fillMaxWidth().padding(top = 16.dp, start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -635,6 +641,15 @@ fun AboutPage(onBack: () -> Unit) {
                 )
                 Text(stringResource(R.string.settings_about_tagline), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+        }
+        SettingsGroup(stringResource(R.string.settings_group_links)) {
+            link(
+                tr(R.string.settings_about_github),
+                summary = PROJECT_URL.substringAfter("://"),
+                icon = Icons.Rounded.Code,
+                // 没装浏览器时 openUri 会抛异常，静默失败即可，别让关于页崩掉
+                onClick = { runCatching { uriHandler.openUri(PROJECT_URL) } },
+            )
         }
         SettingsGroup(stringResource(R.string.settings_group_license)) {
             link(

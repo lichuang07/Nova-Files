@@ -318,6 +318,8 @@
     <string name="settings_backup_empty">В файле нет настроек</string>
     <string name="settings_about_version">Версия %1$s (%2$d)</string>
     <string name="settings_about_tagline">Свободный файловый менеджер с открытым исходным кодом</string>
+    <string name="settings_group_links">Ссылки</string>
+    <string name="settings_about_github">GitHub</string>
     <string name="settings_group_license">Лицензия</string>
     <string name="settings_license_summary">Вы можете использовать, изучать, распространять и изменять Nova Files. Изменённая версия, которая обслуживает людей по сети, должна предоставлять им свой исходный код.</string>
     <string name="settings_group_device">Это устройство</string>
