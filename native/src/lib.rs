@@ -8,9 +8,10 @@ use jni::signature::{Primitive, ReturnType};
 use jni::sys::{jboolean, jbyteArray, jint, jlong, jobjectArray, jstring, JNI_FALSE, JNI_TRUE};
 use jni::JNIEnv;
 
+use sha2::digest::Update;
 use sha2::Digest;
 use std::fs::File;
-use std::io::{self, Read, Write};
+use std::io::{self, Read};
 use zeroize::Zeroize;
 
 const ALGO_CRC32: i32 = 0;
@@ -26,9 +27,17 @@ fn hex(bytes: &[u8]) -> String {
     s
 }
 
-fn digest_file<D: Digest + Write>(file: &mut File) -> io::Result<String> {
+// digest 0.11 不再为哈希器实现 std::io::Write，改为手动喂数据。
+fn digest_file<D: Digest + Update>(file: &mut File) -> io::Result<String> {
     let mut hasher = D::new();
-    io::copy(file, &mut hasher)?;
+    let mut buf = [0u8; 65536];
+    loop {
+        let n = file.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        Update::update(&mut hasher, &buf[..n]);
+    }
     Ok(hex(&hasher.finalize()))
 }
 

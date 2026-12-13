@@ -14,9 +14,9 @@ crate-type = ["cdylib"]
 jni = "0.21"
 memchr = "2"
 crc32fast = "1"
-md-5 = "0.10"
-sha1 = "0.10"
-sha2 = "0.10"
+md-5 = "0.11"
+sha1 = "0.11"
+sha2 = "0.11"
 argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
 chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
 zeroize = "1"
