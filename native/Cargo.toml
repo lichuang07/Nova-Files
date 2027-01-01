@@ -11,7 +11,7 @@ name = "strata_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-jni = "0.21"
+jni = "0.22"
 memchr = "2"
 crc32fast = "1"
 md-5 = "0.11"
